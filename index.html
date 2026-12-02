@@ -1,0 +1,1797 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chandan M. | Aspiring Data Analyst Portfolio</title>
+  <meta name="description" content="Explore Chandan M.'s Data Analyst portfolio showcasing Power BI, SQL, Python, Excel, business intelligence and data analytics projects." />
+  <meta name="author" content="Chandan M." />
+  <meta name="keywords" content="Chandan M, Data Analyst, Business Intelligence, Power BI, SQL, MySQL, Python, Excel, Portfolio, Shivamogga" />
+
+  <!-- Open Graph Metadata -->
+  <meta property="og:title" content="Chandan M. | Aspiring Data Analyst Portfolio" />
+  <meta property="og:description" content="Explore Chandan M.'s Data Analyst portfolio showcasing Power BI, SQL, Python, Excel, business intelligence and data analytics projects." />
+  <meta property="og:type" content="website" />
+
+  <!-- Google Fonts: Space Grotesk (Headings), DM Sans (Body), JetBrains Mono (Code/Queries) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgMain: '#080D18',
+            bgSurface: '#101A2B',
+            bgSurfaceHover: '#152238',
+            accentPrimary: '#62A8FF',
+            accentSecondary: '#62E0D0',
+            textMain: '#EDF3FF',
+            textSecondary: '#A6B3C8',
+          },
+          fontFamily: {
+            heading: ['"Space Grotesk"', 'sans-serif'],
+            body: ['"DM Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ==========================================================================
+       CSS Custom Properties & Base Design System
+       ========================================================================== */
+    :root {
+      --bg-main: #080D18;
+      --bg-surface: #101A2B;
+      --bg-surface-elevated: #142136;
+      --accent-primary: #62A8FF;
+      --accent-secondary: #62E0D0;
+      --text-main: #EDF3FF;
+      --text-secondary: #A6B3C8;
+      --border-subtle: rgba(98, 168, 255, 0.14);
+      --border-hover: rgba(98, 224, 208, 0.36);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Subtle Data Analytics Grid Backdrop */
+    .analytics-grid-bg {
+      background-image:
+        radial-gradient(circle at 80% 12%, rgba(98, 168, 255, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 15% 45%, rgba(98, 224, 208, 0.05) 0%, transparent 38%),
+        linear-gradient(to right, rgba(98, 168, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(98, 168, 255, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+    }
+
+    /* Gradient Text Accent */
+    .text-gradient {
+      background: linear-gradient(135deg, #62A8FF 0%, #62E0D0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Surface Cards */
+    .surface-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      box-shadow: 0 10px 30px -12px rgba(2, 6, 15, 0.7);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .surface-card:hover {
+      border-color: var(--border-hover);
+      box-shadow: 0 16px 38px -12px rgba(8, 13, 24, 0.9), 0 0 24px rgba(98, 168, 255, 0.07);
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Primary & Secondary Buttons */
+    .btn-primary {
+      background: linear-gradient(135deg, #62A8FF 0%, #62E0D0 100%);
+      color: #080D18;
+      font-weight: 600;
+      border-radius: 0.75rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(98, 168, 255, 0.28);
+    }
+
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible,
+    button:focus-visible,
+    a:focus-visible {
+      outline: 2px solid #62E0D0;
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      background-color: rgba(16, 26, 43, 0.9);
+      color: #EDF3FF;
+      border: 1px solid rgba(98, 168, 255, 0.25);
+      font-weight: 500;
+      border-radius: 0.75rem;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: #16243B;
+      border-color: #62A8FF;
+      transform: translateY(-1px);
+    }
+
+    /* Navigation Link Active Indicator */
+    .nav-link {
+      position: relative;
+      color: #A6B3C8;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: #EDF3FF;
+    }
+
+    .nav-link.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 2px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #62A8FF, #62E0D0);
+    }
+
+    /* Subtle Reveal Animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #080D18;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1D2D49;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #2C436B;
+    }
+
+    /* Modal Backdrop Transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      transform: scale(0.97) translateY(10px);
+      transition: transform 0.25s ease;
+    }
+
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
+  </style>
+</head>
+<body class="analytics-grid-bg text-textMain selection:bg-accentPrimary selection:text-bgMain">
+
+  <!-- Skip to Main Content Link for Keyboard Accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accentPrimary focus:text-bgMain focus:font-semibold">
+    Skip to main content
+  </a>
+
+  <!-- ========================================================================
+       STICKY NAVIGATION HEADER
+       ======================================================================== -->
+  <header id="site-header" class="sticky top-0 z-40 w-full backdrop-blur-md bg-[#080D18]/85 border-b border-[rgba(98,168,255,0.14)]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- Brand Identity -->
+      <a href="#home" class="flex items-center gap-3 group" aria-label="Chandan M. Home">
+        <div class="w-9 h-9 rounded-xl bg-bgSurface border border-[rgba(98,168,255,0.28)] flex items-center justify-center shadow-sm group-hover:border-accentSecondary transition-colors">
+          <!-- Minimal BI Bar Chart Icon -->
+          <svg class="w-5 h-5 text-accentPrimary group-hover:text-accentSecondary transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-heading font-bold text-lg tracking-tight text-textMain leading-none">Chandan M.</span>
+          <span class="text-[11px] font-mono text-accentSecondary tracking-wider uppercase mt-1">Data Analytics</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link py-1" data-nav="about">About</a>
+        <a href="#skills" class="nav-link py-1" data-nav="skills">Skills</a>
+        <a href="#projects" class="nav-link py-1" data-nav="projects">Projects</a>
+        <a href="#education" class="nav-link py-1" data-nav="education">Education</a>
+        <a href="#contact" class="nav-link py-1" data-nav="contact">Contact</a>
+      </nav>
+
+      <!-- Desktop Resume Quick Action -->
+      <div class="hidden md:flex items-center gap-3">
+        <a href="resume/resume.pdf" download="Chandan_M_Data_Analyst_Resume.pdf" data-resume-trigger class="btn-secondary px-4 py-2 text-sm inline-flex items-center gap-2">
+          <svg class="w-4 h-4 text-accentSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Resume</span>
+        </a>
+      </div>
+
+      <!-- Mobile Hamburger Menu Button -->
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="md:hidden p-2.5 rounded-xl bg-bgSurface border border-[rgba(98,168,255,0.2)] text-textMain hover:border-accentPrimary transition-colors"
+        aria-expanded="false"
+        aria-controls="mobile-nav-drawer"
+        aria-label="Toggle navigation menu"
+      >
+        <svg id="menu-icon-open" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#0B1221] border-b border-[rgba(98,168,255,0.18)] px-4 pt-3 pb-6">
+      <nav class="flex flex-col space-y-2" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textSecondary hover:text-textMain hover:bg-bgSurface font-medium transition-colors">About</a>
+        <a href="#skills" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textSecondary hover:text-textMain hover:bg-bgSurface font-medium transition-colors">Skills</a>
+        <a href="#projects" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textSecondary hover:text-textMain hover:bg-bgSurface font-medium transition-colors">Projects</a>
+        <a href="#education" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textSecondary hover:text-textMain hover:bg-bgSurface font-medium transition-colors">Education</a>
+        <a href="#contact" class="mobile-nav-link px-3 py-2.5 rounded-lg text-textSecondary hover:text-textMain hover:bg-bgSurface font-medium transition-colors">Contact</a>
+        <div class="pt-3 border-t border-[rgba(98,168,255,0.14)]">
+          <a href="resume/resume.pdf" download="Chandan_M_Data_Analyst_Resume.pdf" data-resume-trigger class="btn-primary w-full py-2.5 px-4 text-sm inline-flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Resume</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- ======================================================================
+         4.1 HOME / HERO SECTION
+         ====================================================================== -->
+    <section id="home" class="relative pt-14 pb-20 sm:pt-20 sm:pb-28 lg:pt-24 lg:pb-32">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+          <!-- Left Column: Introduction & Actions -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Status Pill -->
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-bgSurface border border-[rgba(98,224,208,0.25)] text-xs font-medium text-accentSecondary">
+              <span class="w-2 h-2 rounded-full bg-accentSecondary animate-pulse" aria-hidden="true"></span>
+              <span>Open to Entry-Level Data Analyst &amp; BI Roles</span>
+            </div>
+
+            <!-- Main Heading -->
+            <div class="space-y-3">
+              <h1 class="font-heading text-4xl sm:text-5xl lg:text-6xl font-bold text-textMain leading-[1.12]">
+                Chandan M.
+              </h1>
+              <p class="font-heading text-xl sm:text-2xl lg:text-[28px] font-semibold text-gradient">
+                Aspiring Data Analyst
+              </p>
+            </div>
+
+            <!-- PRD Suggested Introduction -->
+            <p class="text-base sm:text-lg text-textSecondary max-w-2xl leading-relaxed">
+              Hi, I'm Chandan M., an aspiring Data Analyst passionate about transforming raw data into meaningful insights. I have knowledge of Power BI, SQL, Python and Excel, with an interest in data visualization, business intelligence and data-driven decision-making.
+            </p>
+
+            <!-- Core Tools Quick Tags -->
+            <div class="flex flex-wrap items-center gap-2 pt-1" aria-label="Core Analytics Tools">
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-bgSurface border border-[rgba(98,168,255,0.18)] text-textMain">Microsoft Power BI</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-bgSurface border border-[rgba(98,168,255,0.18)] text-textMain">SQL / MySQL</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-bgSurface border border-[rgba(98,168,255,0.18)] text-textMain">Python (Pandas, NumPy, Matplotlib)</span>
+              <span class="px-3 py-1 rounded-md text-xs font-mono bg-bgSurface border border-[rgba(98,168,255,0.18)] text-textMain">Microsoft Excel</span>
+            </div>
+
+            <!-- Primary & Secondary Call-To-Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3.5 pt-3">
+              <a href="#projects" class="btn-primary px-6 py-3 text-sm sm:text-base inline-flex items-center gap-2">
+                <span>View My Projects</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+
+              <a href="resume/resume.pdf" download="Chandan_M_Data_Analyst_Resume.pdf" data-resume-trigger class="btn-secondary px-5 py-3 text-sm sm:text-base inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-accentSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="7 10 12 15 17 10"></polyline>
+                  <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                <span>Download Resume</span>
+              </a>
+
+              <a href="#contact" class="btn-secondary px-5 py-3 text-sm sm:text-base inline-flex items-center gap-2">
+                <svg class="w-4 h-4 text-accentPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                  <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>Contact Me</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Professional Profile Photo Placeholder Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="surface-card w-full max-w-sm p-6 relative overflow-hidden">
+              <!-- Subtle Top Analytical Header Bar -->
+              <div class="flex items-center justify-between pb-4 mb-5 border-b border-[rgba(98,168,255,0.14)]">
+                <div class="flex items-center gap-1.5" aria-hidden="true">
+                  <span class="w-2.5 h-2.5 rounded-full bg-accentPrimary/70"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-accentSecondary/70"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-textSecondary/40"></span>
+                </div>
+                <span class="text-[11px] font-mono text-textSecondary">CANDIDATE_PROFILE</span>
+              </div>
+
+              <!-- Profile Photo Placeholder Frame (No fake photograph generated) -->
+              <div
+                class="aspect-[4/4] w-full rounded-2xl bg-[#0B1322] border border-dashed border-[rgba(98,168,255,0.35)] flex flex-col items-center justify-center p-6 text-center relative group"
+                role="img"
+                aria-label="Profile photo placeholder for Chandan M."
+              >
+                <!-- Subtle Corner Reticles -->
+                <span class="absolute top-3 left-3 w-3 h-3 border-t-2 border-l-2 border-accentPrimary/60 rounded-tl-sm" aria-hidden="true"></span>
+                <span class="absolute top-3 right-3 w-3 h-3 border-t-2 border-r-2 border-accentPrimary/60 rounded-tr-sm" aria-hidden="true"></span>
+                <span class="absolute bottom-3 left-3 w-3 h-3 border-b-2 border-l-2 border-accentSecondary/60 rounded-bl-sm" aria-hidden="true"></span>
+                <span class="absolute bottom-3 right-3 w-3 h-3 border-b-2 border-r-2 border-accentSecondary/60 rounded-br-sm" aria-hidden="true"></span>
+
+                <!-- Monogram Avatar -->
+                <div class="w-24 h-24 rounded-full bg-gradient-to-br from-[#62A8FF]/20 to-[#62E0D0]/20 border border-[rgba(98,224,208,0.35)] flex items-center justify-center mb-4">
+                  <span class="font-heading text-3xl font-bold text-gradient">CM</span>
+                </div>
+
+                <p class="font-heading text-base font-semibold text-textMain">Chandan M.</p>
+                <p class="text-xs text-textSecondary mt-1">Aspiring Data Analyst</p>
+
+                <span class="mt-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-bgSurface border border-[rgba(98,168,255,0.18)] text-[11px] font-mono text-textSecondary">
+                  <svg class="w-3.5 h-3.5 text-accentPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                  </svg>
+                  Profile Photo Placeholder
+                </span>
+              </div>
+
+              <!-- Candidate Metadata Footer -->
+              <div class="mt-5 pt-4 border-t border-[rgba(98,168,255,0.14)] grid grid-cols-2 gap-3 text-xs">
+                <div>
+                  <span class="block text-textSecondary">Qualification</span>
+                  <span class="font-medium text-textMain">B.Com (2025–2026)</span>
+                </div>
+                <div>
+                  <span class="block text-textSecondary">Specialization</span>
+                  <span class="font-medium text-accentSecondary">BI &amp; Data Analytics</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4.2 ABOUT ME SECTION
+         ====================================================================== -->
+    <section id="about" class="py-16 sm:py-24 border-t border-[rgba(98,168,255,0.12)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-widest text-accentSecondary">01 / Profile Overview</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-textMain mt-2">About Me</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <!-- Narrative Summary -->
+          <div class="lg:col-span-7 surface-card p-6 sm:p-8 space-y-4">
+            <h3 class="font-heading text-xl font-semibold text-textMain">
+              Connecting Commerce Foundations with Data-Driven Business Intelligence
+            </h3>
+            <p class="text-textSecondary leading-relaxed">
+              I am currently pursuing a <strong class="text-textMain font-medium">Bachelor of Commerce (B.Com)</strong> at NES Institute of Advanced Studies, Shivamogga, alongside completed practical training in <strong class="text-textMain font-medium">Data Analytics</strong> at Besant Technologies, Kalyan Nagar.
+            </p>
+            <p class="text-textSecondary leading-relaxed">
+              My academic background in commerce gives me a structured understanding of business operations, financial metrics, and commercial performance, while my technical training enables me to prepare, model, analyze, and visualize data effectively.
+            </p>
+            <p class="text-textSecondary leading-relaxed">
+              I have hands-on familiarity with data cleaning, exploratory data analysis, relational querying, and interactive dashboard creation using <span class="text-accentPrimary font-medium">Power BI</span>, <span class="text-accentPrimary font-medium">SQL / MySQL</span>, <span class="text-accentPrimary font-medium">Python</span>, and <span class="text-accentPrimary font-medium">Microsoft Excel</span>, and I am eager to help organizations solve real business problems through clear, accurate reporting.
+            </p>
+          </div>
+
+          <!-- Structured Highlights Column -->
+          <div class="lg:col-span-5 space-y-4">
+            <div class="surface-card p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-accentPrimary/10 border border-accentPrimary/25 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-accentPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-heading font-semibold text-base text-textMain">Commerce &amp; Analytics Foundation</h4>
+                <p class="text-sm text-textSecondary mt-1">
+                  B.Com candidate at NES Institute of Advanced Studies combined with structured Data Analytics training at Besant Technologies.
+                </p>
+              </div>
+            </div>
+
+            <div class="surface-card p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-accentSecondary/10 border border-accentSecondary/25 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-accentSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                  <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                  <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-heading font-semibold text-base text-textMain">Data Preparation &amp; Analysis</h4>
+                <p class="text-sm text-textSecondary mt-1">
+                  Focused on cleaning raw datasets, writing structured SQL queries, performing exploratory data analysis in Python, and validating data accuracy.
+                </p>
+              </div>
+            </div>
+
+            <div class="surface-card p-5 flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-accentPrimary/10 border border-accentPrimary/25 flex items-center justify-center shrink-0 mt-0.5">
+                <svg class="w-5 h-5 text-accentPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <path d="M3 9h18"></path>
+                  <path d="M9 21V9"></path>
+                </svg>
+              </div>
+              <div>
+                <h4 class="font-heading font-semibold text-base text-textMain">Business Intelligence &amp; Reporting</h4>
+                <p class="text-sm text-textSecondary mt-1">
+                  Designing clear data models and interactive Power BI &amp; Excel dashboards that translate complex figures into actionable business insights.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4.3 TECHNICAL SKILLS SECTION
+         ====================================================================== -->
+    <section id="skills" class="py-16 sm:py-24 border-t border-[rgba(98,168,255,0.12)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-accentSecondary">02 / Capabilities &amp; Stack</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-textMain mt-2">Technical Skills</h2>
+          </div>
+          <p class="text-sm text-textSecondary max-w-md">
+            Core tools, querying languages, and analytical methodologies applied across business intelligence and data exploration workflows.
+          </p>
+        </div>
+
+        <!-- Core Analytical Competencies Banner -->
+        <div class="surface-card p-4 sm:p-5 mb-8 flex flex-wrap items-center justify-between gap-4">
+          <span class="text-xs font-mono uppercase tracking-wider text-textSecondary">Core Analytical Competencies:</span>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#0B1322] border border-[rgba(98,224,208,0.28)] text-accentSecondary">Data Cleaning</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#0B1322] border border-[rgba(98,168,255,0.28)] text-accentPrimary">Data Analysis</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#0B1322] border border-[rgba(98,224,208,0.28)] text-accentSecondary">Data Visualization</span>
+            <span class="px-3 py-1 rounded-full text-xs font-medium bg-[#0B1322] border border-[rgba(98,168,255,0.28)] text-accentPrimary">Exploratory Data Analysis</span>
+          </div>
+        </div>
+
+        <!-- 4 Structured Skill Cards (Strictly No Fabricated Percentages) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+          <!-- Card 1: Power BI -->
+          <article class="surface-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-accentPrimary/12 border border-accentPrimary/30 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-accentPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="15" y="4" width="4" height="16" rx="1"></rect>
+                    <rect x="9.5" y="9" width="4" height="11" rx="1"></rect>
+                    <rect x="4" y="13" width="4" height="7" rx="1"></rect>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-mono text-textSecondary px-2.5 py-0.5 rounded bg-[#0B1322] border border-[rgba(98,168,255,0.16)]">BI &amp; Reporting</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-4">Power BI</h3>
+              <ul class="space-y-2.5 text-sm text-textSecondary">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Power Query</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Data Modeling</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>DAX Measures</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Interactive Dashboards</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Data Visualization</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 2: SQL / MySQL -->
+          <article class="surface-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-accentSecondary/12 border border-accentSecondary/30 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-accentSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
+                    <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"></path>
+                    <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"></path>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-mono text-textSecondary px-2.5 py-0.5 rounded bg-[#0B1322] border border-[rgba(98,168,255,0.16)]">Database</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-4">SQL / MySQL</h3>
+              <ul class="space-y-2.5 text-sm text-textSecondary">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>SELECT Queries</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>WHERE Conditions</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>JOINS</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>GROUP BY</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Aggregate Functions</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Subqueries</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 3: Python -->
+          <article class="surface-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-accentPrimary/12 border border-accentPrimary/30 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-accentPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-mono text-textSecondary px-2.5 py-0.5 rounded bg-[#0B1322] border border-[rgba(98,168,255,0.16)]">Programming</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-4">Python</h3>
+              <ul class="space-y-2.5 text-sm text-textSecondary">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Python Fundamentals</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Lists, Tuples and Dictionaries</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Loops and Functions</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Pandas</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>NumPy</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentSecondary shrink-0"></span>
+                  <span>Matplotlib</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Card 4: Microsoft Excel -->
+          <article class="surface-card p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-5">
+                <div class="w-11 h-11 rounded-xl bg-accentSecondary/12 border border-accentSecondary/30 flex items-center justify-center">
+                  <svg class="w-6 h-6 text-accentSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                    <line x1="9" y1="3" x2="9" y2="21"></line>
+                    <line x1="15" y1="3" x2="15" y2="21"></line>
+                  </svg>
+                </div>
+                <span class="text-[11px] font-mono text-textSecondary px-2.5 py-0.5 rounded bg-[#0B1322] border border-[rgba(98,168,255,0.16)]">Spreadsheets</span>
+              </div>
+              <h3 class="font-heading text-xl font-bold text-textMain mb-4">Microsoft Excel</h3>
+              <ul class="space-y-2.5 text-sm text-textSecondary">
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Data Cleaning</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Formulas and Functions</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Lookup Functions</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Pivot Tables</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Data Formatting</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-accentPrimary shrink-0"></span>
+                  <span>Data Analysis</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4.4 PROJECTS SECTION
+         ====================================================================== -->
+    <section id="projects" class="py-16 sm:py-24 border-t border-[rgba(98,168,255,0.12)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-accentSecondary">03 / Analytical Case Studies</span>
+            <h2 class="font-heading text-3xl sm:text-4xl font-bold text-textMain mt-2">Featured Projects</h2>
+          </div>
+
+          <!-- Filter Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by technology">
+            <button type="button" class="project-filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-accentPrimary text-bgMain transition-colors" data-filter="all" aria-pressed="true">
+              All Projects (4)
+            </button>
+            <button type="button" class="project-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-bgSurface text-textSecondary border border-[rgba(98,168,255,0.18)] hover:text-textMain transition-colors" data-filter="Power BI" aria-pressed="false">
+              Power BI
+            </button>
+            <button type="button" class="project-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-bgSurface text-textSecondary border border-[rgba(98,168,255,0.18)] hover:text-textMain transition-colors" data-filter="MySQL" aria-pressed="false">
+              MySQL
+            </button>
+            <button type="button" class="project-filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-medium bg-bgSurface text-textSecondary border border-[rgba(98,168,255,0.18)] hover:text-textMain transition-colors" data-filter="Python" aria-pressed="false">
+              Python
+            </button>
+          </div>
+        </div>
+
+        <!-- 2x2 Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+
+          <!-- PROJECT 1: ADVENTURE WORKS -->
+          <article class="surface-card project-card overflow-hidden flex flex-col justify-between" data-category="Power BI">
+            <div>
+              <!-- Custom BI Dashboard Wireframe Thumbnail (No fake stats) -->
+              <div class="h-48 bg-[#0B1322] border-b border-[rgba(98,168,255,0.14)] p-5 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-accentPrimary/15 text-accentPrimary border border-accentPrimary/30">
+                    Power BI
+                  </span>
+                  <span class="text-[11px] font-mono text-textSecondary">PROJECT_01 // SALES BI</span>
+                </div>
+
+                <!-- Minimal Schematic Visualization -->
+                <svg class="w-full h-24 text-accentPrimary/80" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+                  <rect x="4" y="6" width="94" height="26" rx="4" fill="#101A2B" stroke="rgba(98,168,255,0.22)" />
+                  <rect x="12" y="14" width="38" height="4" rx="2" fill="#62A8FF" opacity="0.7" />
+                  <rect x="12" y="22" width="56" height="4" rx="2" fill="#A6B3C8" opacity="0.35" />
+
+                  <rect x="112" y="6" width="94" height="26" rx="4" fill="#101A2B" stroke="rgba(98,168,255,0.22)" />
+                  <rect x="120" y="14" width="44" height="4" rx="2" fill="#62E0D0" opacity="0.7" />
+                  <rect x="120" y="22" width="52" height="4" rx="2" fill="#A6B3C8" opacity="0.35" />
+
+                  <rect x="220" y="6" width="96" height="26" rx="4" fill="#101A2B" stroke="rgba(98,168,255,0.22)" />
+                  <rect x="228" y="14" width="34" height="4" rx="2" fill="#62A8FF" opacity="0.7" />
+                  <rect x="228" y="22" width="60" height="4" rx="2" fill="#A6B3C8" opacity="0.35" />
+
+                  <rect x="4" y="40" width="312" height="44" rx="6" fill="#101A2B" stroke="rgba(98,168,255,0.2)" />
+                  <path d="M18 72 L62 60 L108 65 L156 50 L204 55 L254 46 L300 49" stroke="#62E0D0" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="156" cy="50" r="3" fill="#62A8FF" />
+                  <circle cx="254" cy="46" r="3" fill="#62E0D0" />
+                </svg>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 space-y-4">
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">Power Query</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">Data Modeling</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">DAX</span>
+                </div>
+
+                <div>
+                  <h3 class="font-heading text-xl font-bold text-textMain">Adventure Works</h3>
+                  <p class="text-sm text-textSecondary mt-2 leading-relaxed">
+                    A sales analysis project using the Adventure Works dataset to explore business performance and present data through interactive dashboards.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                class="open-project-modal btn-primary w-full py-2.5 px-4 text-sm inline-flex items-center justify-center gap-2"
+                data-project-id="adventure-works"
+              >
+                <span>View Project Details</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 2: MAVEN MARKET -->
+          <article class="surface-card project-card overflow-hidden flex flex-col justify-between" data-category="Power BI">
+            <div>
+              <!-- Custom Retail Analytics Schematic Thumbnail -->
+              <div class="h-48 bg-[#0B1322] border-b border-[rgba(98,168,255,0.14)] p-5 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-accentPrimary/15 text-accentPrimary border border-accentPrimary/30">
+                    Power BI
+                  </span>
+                  <span class="text-[11px] font-mono text-textSecondary">PROJECT_02 // RETAIL BI</span>
+                </div>
+
+                <svg class="w-full h-24" viewBox="0 0 320 90" fill="none" aria-hidden="true">
+                  <rect x="4" y="8" width="188" height="76" rx="6" fill="#101A2B" stroke="rgba(98,168,255,0.22)" />
+                  <rect x="22" y="44" width="16" height="30" rx="2" fill="#62A8FF" opacity="0.75" />
+                  <rect x="48" y="30" width="16" height="44" rx="2" fill="#62E0D0" opacity="0.85" />
+                  <rect x="74" y="38" width="16" height="36" rx="2" fill="#62A8FF" opacity="0.75" />
+                  <rect x="100" y="22" width="16" height="52" rx="2" fill="#62E0D0" opacity="0.85" />
+                  <rect x="126" y="34" width="16" height="40" rx="2" fill="#62A8FF" opacity="0.75" />
+                  <rect x="152" y="26" width="16" height="48" rx="2" fill="#62E0D0" opacity="0.85" />
+
+                  <rect x="202" y="8" width="114" height="76" rx="6" fill="#101A2B" stroke="rgba(98,168,255,0.22)" />
+                  <circle cx="259" cy="46" r="22" stroke="rgba(98,168,255,0.25)" stroke-width="6" />
+                  <path d="M259 24 A22 22 0 1 1 239 55" stroke="#62E0D0" stroke-width="6" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 space-y-4">
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">Data Relationships</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">KPI Tracking</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">DAX</span>
+                </div>
+
+                <div>
+                  <h3 class="font-heading text-xl font-bold text-textMain">Maven Market</h3>
+                  <p class="text-sm text-textSecondary mt-2 leading-relaxed">
+                    A retail analytics project focused on exploring sales, revenue, profitability and business performance using interactive visualizations.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                class="open-project-modal btn-primary w-full py-2.5 px-4 text-sm inline-flex items-center justify-center gap-2"
+                data-project-id="maven-market"
+              >
+                <span>View Project Details</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 3: SQL DATA ANALYSIS -->
+          <article class="surface-card project-card overflow-hidden flex flex-col justify-between" data-category="MySQL">
+            <div>
+              <!-- Custom Relational SQL Schematic Thumbnail -->
+              <div class="h-48 bg-[#0B1322] border-b border-[rgba(98,168,255,0.14)] p-5 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-accentSecondary/15 text-accentSecondary border border-accentSecondary/30">
+                    MySQL
+                  </span>
+                  <span class="text-[11px] font-mono text-textSecondary">PROJECT_03 // RELATIONAL SQL</span>
+                </div>
+
+                <div class="bg-[#101A2B] border border-[rgba(98,168,255,0.2)] rounded-lg p-3 font-mono text-[11px] leading-relaxed text-textSecondary overflow-hidden">
+                  <div><span class="text-accentPrimary">SELECT</span> c.region, <span class="text-accentSecondary">SUM</span>(o.amount)</div>
+                  <div><span class="text-accentPrimary">FROM</span> orders o <span class="text-accentPrimary">JOIN</span> customers c</div>
+                  <div class="pl-3"><span class="text-accentPrimary">ON</span> o.customer_id = c.id</div>
+                  <div><span class="text-accentPrimary">GROUP BY</span> c.region;</div>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 space-y-4">
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">JOINS</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">GROUP BY</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">Subqueries</span>
+                </div>
+
+                <div>
+                  <h3 class="font-heading text-xl font-bold text-textMain">SQL Data Analysis</h3>
+                  <p class="text-sm text-textSecondary mt-2 leading-relaxed">
+                    SQL practice projects involving database creation, data extraction, filtering, joins and analytical queries.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                class="open-project-modal btn-primary w-full py-2.5 px-4 text-sm inline-flex items-center justify-center gap-2"
+                data-project-id="sql-analysis"
+              >
+                <span>View Project Details</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+          <!-- PROJECT 4: PYTHON DATA ANALYSIS -->
+          <article class="surface-card project-card overflow-hidden flex flex-col justify-between" data-category="Python">
+            <div>
+              <!-- Custom Python EDA Schematic Thumbnail -->
+              <div class="h-48 bg-[#0B1322] border-b border-[rgba(98,168,255,0.14)] p-5 relative overflow-hidden flex flex-col justify-between">
+                <div class="flex items-center justify-between">
+                  <span class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-accentPrimary/15 text-accentPrimary border border-accentPrimary/30">
+                    Python
+                  </span>
+                  <span class="text-[11px] font-mono text-textSecondary">PROJECT_04 // PYTHON EDA</span>
+                </div>
+
+                <div class="bg-[#101A2B] border border-[rgba(98,168,255,0.2)] rounded-lg p-3 font-mono text-[11px] leading-relaxed text-textSecondary overflow-hidden">
+                  <div><span class="text-accentPrimary">import</span> pandas <span class="text-accentPrimary">as</span> pd</div>
+                  <div><span class="text-accentPrimary">import</span> numpy <span class="text-accentPrimary">as</span> np</div>
+                  <div>df = df.dropna().drop_duplicates()</div>
+                  <div>df.groupby(<span class="text-accentSecondary">'category'</span>).describe()</div>
+                </div>
+              </div>
+
+              <!-- Card Content -->
+              <div class="p-6 space-y-4">
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">Pandas</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">NumPy</span>
+                  <span class="text-xs font-mono px-2.5 py-0.5 rounded bg-[#0B1322] text-textSecondary border border-[rgba(98,168,255,0.16)]">Matplotlib</span>
+                </div>
+
+                <div>
+                  <h3 class="font-heading text-xl font-bold text-textMain">Python Data Analysis</h3>
+                  <p class="text-sm text-textSecondary mt-2 leading-relaxed">
+                    Data analysis practice involving data cleaning, exploratory data analysis and visualization.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+              <button
+                type="button"
+                class="open-project-modal btn-primary w-full py-2.5 px-4 text-sm inline-flex items-center justify-center gap-2"
+                data-project-id="python-analysis"
+              >
+                <span>View Project Details</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4.5 EDUCATION AND TRAINING SECTION
+         ====================================================================== -->
+    <section id="education" class="py-16 sm:py-24 border-t border-[rgba(98,168,255,0.12)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="max-w-2xl mb-12">
+          <span class="text-xs font-mono uppercase tracking-widest text-accentSecondary">04 / Academic &amp; Professional Path</span>
+          <h2 class="font-heading text-3xl sm:text-4xl font-bold text-textMain mt-2">Education &amp; Training</h2>
+        </div>
+
+        <!-- Clean Vertical Timeline -->
+        <div class="relative pl-8 sm:pl-10 space-y-8 before:content-[''] before:absolute before:left-3 sm:before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-gradient-to-b before:from-accentPrimary before:to-accentSecondary">
+
+          <!-- Timeline Item 1: Education -->
+          <div class="relative surface-card p-6 sm:p-7">
+            <span class="absolute -left-[29px] sm:-left-[33px] top-7 w-4 h-4 rounded-full bg-bgMain border-2 border-accentPrimary shadow-[0_0_12px_rgba(98,168,255,0.6)]" aria-hidden="true"></span>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accentPrimary">
+                Academic Degree
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono bg-[#0B1322] border border-[rgba(98,168,255,0.22)] text-textMain w-fit">
+                2025–2026
+              </span>
+            </div>
+
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain">
+              Bachelor of Commerce (B.Com)
+            </h3>
+            <p class="text-sm sm:text-base text-textSecondary mt-1 flex items-center gap-2">
+              <svg class="w-4 h-4 text-accentSecondary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>NES Institute of Advanced Studies, Shivamogga</span>
+            </p>
+          </div>
+
+          <!-- Timeline Item 2: Training -->
+          <div class="relative surface-card p-6 sm:p-7">
+            <span class="absolute -left-[29px] sm:-left-[33px] top-7 w-4 h-4 rounded-full bg-bgMain border-2 border-accentSecondary shadow-[0_0_12px_rgba(98,224,208,0.6)]" aria-hidden="true"></span>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-accentSecondary">
+                Professional Training
+              </span>
+              <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-mono bg-accentSecondary/12 border border-accentSecondary/30 text-accentSecondary w-fit">
+                Completed
+              </span>
+            </div>
+
+            <h3 class="font-heading text-xl sm:text-2xl font-bold text-textMain">
+              Data Analytics Course
+            </h3>
+            <p class="text-sm sm:text-base text-textSecondary mt-1 flex items-center gap-2">
+              <svg class="w-4 h-4 text-accentPrimary shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Besant Technologies, Kalyan Nagar</span>
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4.6 CONTACT SECTION
+         ====================================================================== -->
+    <section id="contact" class="py-16 sm:py-24 border-t border-[rgba(98,168,255,0.12)]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+        <div class="surface-card p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Left Column: Direct Recruiter Prompt -->
+            <div class="lg:col-span-7 space-y-4">
+              <span class="text-xs font-mono uppercase tracking-widest text-accentSecondary">05 / Get In Touch</span>
+              <h2 class="font-heading text-3xl sm:text-4xl font-bold text-textMain">
+                Let's Connect for Data Analyst Opportunities
+              </h2>
+              <p class="text-textSecondary text-base leading-relaxed max-w-xl">
+                I am actively seeking entry-level Data Analyst and Business Intelligence Analyst roles. Feel free to reach out via email, connect on LinkedIn, or download my resume to review my background.
+              </p>
+
+              <!-- Direct Action Buttons -->
+              <div class="flex flex-wrap items-center gap-3.5 pt-2">
+                <a href="mailto:chandanchandu8916@gmail.com" class="btn-primary px-6 py-3 text-sm sm:text-base inline-flex items-center gap-2">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                  </svg>
+                  <span>Send Email</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/chandan-m-111824427/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-secondary px-5 py-3 text-sm sm:text-base inline-flex items-center gap-2"
+                >
+                  <svg class="w-4 h-4 text-accentPrimary" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+                  </svg>
+                  <span>LinkedIn Profile</span>
+                </a>
+
+                <a href="resume/resume.pdf" download="Chandan_M_Data_Analyst_Resume.pdf" data-resume-trigger class="btn-secondary px-5 py-3 text-sm sm:text-base inline-flex items-center gap-2">
+                  <svg class="w-4 h-4 text-accentSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                  </svg>
+                  <span>Download Resume</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Column: Verified Contact Details Box -->
+            <div class="lg:col-span-5 space-y-4">
+              <!-- Email Card with Copy Action -->
+              <div class="p-4 sm:p-5 rounded-xl bg-[#0B1322] border border-[rgba(98,168,255,0.18)] flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="block text-xs font-mono text-textSecondary uppercase">Email Address</span>
+                  <a href="mailto:chandanchandu8916@gmail.com" class="text-sm sm:text-base font-medium text-textMain hover:text-accentPrimary transition-colors truncate block mt-0.5">
+                    chandanchandu8916@gmail.com
+                  </a>
+                </div>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="p-2.5 rounded-lg bg-bgSurface border border-[rgba(98,168,255,0.2)] text-textSecondary hover:text-accentSecondary hover:border-accentSecondary transition-colors shrink-0"
+                  aria-label="Copy email address to clipboard"
+                  title="Copy email address"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- LinkedIn Card -->
+              <div class="p-4 sm:p-5 rounded-xl bg-[#0B1322] border border-[rgba(98,168,255,0.18)] flex items-center justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="block text-xs font-mono text-textSecondary uppercase">LinkedIn</span>
+                  <a
+                    href="https://www.linkedin.com/in/chandan-m-111824427/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm sm:text-base font-medium text-textMain hover:text-accentPrimary transition-colors truncate block mt-0.5"
+                  >
+                    linkedin.com/in/chandan-m-111824427
+                  </a>
+                </div>
+                <a
+                  href="https://www.linkedin.com/in/chandan-m-111824427/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="p-2.5 rounded-lg bg-bgSurface border border-[rgba(98,168,255,0.2)] text-textSecondary hover:text-accentPrimary hover:border-accentPrimary transition-colors shrink-0"
+                  aria-label="Open LinkedIn profile in new tab"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       4.7 FOOTER
+       ======================================================================== -->
+  <footer class="border-t border-[rgba(98,168,255,0.14)] bg-[#060A13] py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-8 border-b border-[rgba(98,168,255,0.12)]">
+        <div>
+          <p class="font-heading text-xl font-bold text-textMain">Chandan M.</p>
+          <p class="text-sm text-textSecondary mt-1">Aspiring Data Analyst</p>
+        </div>
+
+        <!-- Quick Navigation Links -->
+        <nav class="flex flex-wrap gap-x-6 gap-y-2 text-sm text-textSecondary" aria-label="Footer Navigation">
+          <a href="#about" class="hover:text-textMain transition-colors">About</a>
+          <a href="#skills" class="hover:text-textMain transition-colors">Skills</a>
+          <a href="#projects" class="hover:text-textMain transition-colors">Projects</a>
+          <a href="#education" class="hover:text-textMain transition-colors">Education</a>
+          <a href="#contact" class="hover:text-textMain transition-colors">Contact</a>
+        </nav>
+
+        <!-- External & Email Links -->
+        <div class="flex items-center gap-4 text-sm">
+          <a
+            href="https://www.linkedin.com/in/chandan-m-111824427/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-textSecondary hover:text-accentPrimary transition-colors inline-flex items-center gap-1.5"
+          >
+            <span>LinkedIn</span>
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+          <span class="text-textSecondary/40" aria-hidden="true">|</span>
+          <a href="mailto:chandanchandu8916@gmail.com" class="text-textSecondary hover:text-accentSecondary transition-colors">
+            Email
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-textSecondary">
+        <p>&copy; <span id="current-year"></span> Chandan M. All rights reserved.</p>
+        <p class="font-mono text-[11px] text-textSecondary/80">Power BI &bull; SQL / MySQL &bull; Python &bull; Excel</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PROJECT DETAIL MODAL (Accessible Dialog)
+       ======================================================================== -->
+  <div
+    id="project-modal"
+    class="modal-backdrop fixed inset-0 z-50 bg-[#04070E]/80 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-project-title"
+    hidden
+  >
+    <div class="modal-panel surface-card w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#0E1726] border border-[rgba(98,168,255,0.28)] shadow-2xl">
+      <!-- Sticky Modal Header -->
+      <div class="sticky top-0 z-10 bg-[#0E1726]/95 backdrop-blur-md px-6 py-4 border-b border-[rgba(98,168,255,0.16)] flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span id="modal-project-tech" class="px-2.5 py-1 rounded-md text-xs font-mono font-medium bg-accentPrimary/15 text-accentPrimary border border-accentPrimary/30">
+            Technology
+          </span>
+          <h3 id="modal-project-title" class="font-heading text-xl sm:text-2xl font-bold text-textMain">
+            Project Title
+          </h3>
+        </div>
+        <button
+          id="close-project-modal"
+          type="button"
+          class="p-2 rounded-lg bg-bgSurface border border-[rgba(98,168,255,0.2)] text-textSecondary hover:text-textMain hover:border-accentPrimary transition-colors"
+          aria-label="Close project details"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Dynamic Modal Body -->
+      <div id="modal-project-body" class="p-6 sm:p-8 space-y-6">
+        <!-- Populated dynamically via JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       TOAST NOTIFICATION MESSAGE BOX (Replaces alert() cleanly)
+       ======================================================================== -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 max-w-sm bg-[#101A2B] border border-accentSecondary/40 text-textMain px-4 py-3.5 rounded-xl shadow-2xl transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-start gap-3"
+  >
+    <svg class="w-5 h-5 text-accentSecondary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <circle cx="12" cy="12" r="10"></circle>
+      <line x1="12" y1="16" x2="12" y2="12"></line>
+      <line x1="12" y1="8" x2="12.01" y2="8"></line>
+    </svg>
+    <div class="text-xs sm:text-sm leading-snug" id="toast-message"></div>
+  </div>
+
+  <!-- ========================================================================
+       MODULAR APPLICATION JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. Project Data Repository (Strictly Aligned with PRD, No Fabricated Metrics)
+         ---------------------------------------------------------------------- */
+      const PROJECTS_DATA = {
+        'adventure-works': {
+          title: 'Adventure Works',
+          technology: 'Power BI',
+          overview:
+            'A sales analysis project using the Adventure Works dataset to explore business performance and present data through interactive dashboards.',
+          datasetInfo:
+            'Structured multi-table commercial sales dataset containing fact tables for sales transactions alongside dimension tables for products, customers, territories, and calendar dates.',
+          modeling:
+            'Designed a star-schema data model in Power BI connecting transactional sales tables with lookup dimensions via one-to-many relationships, supported by Power Query transformations and custom DAX measures.',
+          businessQuestions: [
+            'How do sales trends vary across product categories, subcategories, and time periods?',
+            'Which sales territories and customer segments contribute most to overall order volume?',
+            'How does actual sales performance compare across different product lines?'
+          ],
+          findingsPlaceholder:
+            'Project findings and analytical takeaways placeholder — to be populated once final dashboard visuals and verified summary observations are uploaded.',
+          screenshotLabel: 'Adventure Works Power BI Dashboard Screenshot Placeholder',
+          actionLabel: 'View Dashboard (Placeholder)',
+          actionNote: 'Interactive Power BI Service dashboard link will be connected once published.'
+        },
+        'maven-market': {
+          title: 'Maven Market',
+          technology: 'Power BI',
+          overview:
+            'A retail analytics project focused on exploring sales, revenue, profitability and business performance using interactive visualizations.',
+          datasetInfo:
+            'Retail operations dataset encompassing store locations, product catalogs, customer demographics, transaction records, and product returns.',
+          modeling:
+            'Established relational data connections across retail fact and dimension tables using Power Query for data cleaning and DAX measures for calculating core retail KPIs.',
+          businessKPIs: [
+            'Total Transactions & Order Volume',
+            'Revenue & Profit Margin Tracking',
+            'Product Return Rate Analysis',
+            'Store & Regional Performance Comparison'
+          ],
+          findingsPlaceholder:
+            'Project findings and retail KPI observations placeholder — awaiting final Power BI report screenshots and verified analytical summary.',
+          screenshotLabel: 'Maven Market Power BI Dashboard Screenshot Placeholder',
+          actionLabel: 'View Dashboard (Placeholder)',
+          actionNote: 'Interactive Power BI Service dashboard link will be connected once published.'
+        },
+        'sql-analysis': {
+          title: 'SQL Data Analysis',
+          technology: 'MySQL',
+          overview:
+            'SQL practice projects involving database creation, data extraction, filtering, joins and analytical queries.',
+          databaseStructure:
+            'Normalized relational database schema created in MySQL with primary and foreign key constraints linking customer, order, product, and transaction tables.',
+          sqlConcepts: [
+            'Database & Table Creation with Relational Constraints',
+            'Filtered Data Extraction using SELECT, WHERE, and ORDER BY',
+            'Multi-table INNER JOIN and LEFT JOIN Operations',
+            'Data Summarization with GROUP BY, HAVING, and Aggregate Functions (SUM, COUNT, AVG)',
+            'Nested Subqueries for Comparative Business Filtering'
+          ],
+          codeSnippet: `-- Example Analytical Query Structure (MySQL)
+SELECT
+    p.category_name,
+    COUNT(o.order_id) AS total_orders,
+    SUM(o.sales_amount) AS total_sales
+FROM orders o
+INNER JOIN products p
+    ON o.product_id = p.product_id
+WHERE o.order_status = 'Completed'
+GROUP BY p.category_name
+ORDER BY total_sales DESC;`,
+          businessQuestions: [
+            'Which product categories generate the highest order counts and total revenue?',
+            'How do customer purchasing patterns differ across regions and order statuses?',
+            'Which records require filtering or deduplication prior to reporting?'
+          ],
+          repoPlaceholder: 'GitHub Repository Placeholder — SQL scripts (.sql) and schema documentation will be linked once uploaded.'
+        },
+        'python-analysis': {
+          title: 'Python Data Analysis',
+          technology: 'Python',
+          overview:
+            'Data analysis practice involving data cleaning, exploratory data analysis and visualization.',
+          datasetInfo:
+            'Tabular CSV datasets imported into Python notebooks for structured inspection, preprocessing, statistical profiling, and visual exploration.',
+          workflowSteps: [
+            'Data Cleaning: Handling missing values, standardizing data types, and removing duplicate records using Pandas.',
+            'Numerical Operations: Array calculations and summary statistics using NumPy.',
+            'Exploratory Data Analysis (EDA): Distribution checks, grouping, and cross-tabulation to uncover patterns.',
+            'Data Visualization: Creating bar charts, line plots, and histograms with Matplotlib to communicate findings.'
+          ],
+          codeSnippet: `# Example Exploratory Data Analysis Workflow (Python)
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+# Load and clean dataset
+df = pd.read_csv("dataset_placeholder.csv")
+df_clean = df.drop_duplicates().dropna()
+
+# Summary statistics & grouped exploration
+summary = df_clean.groupby("segment")["value"].agg(["count", "mean", "sum"])
+print(summary)`,
+          repoPlaceholder: 'Jupyter Notebook / GitHub Placeholder — .ipynb notebook and visual outputs will be linked once uploaded.'
+        }
+      };
+
+      /* ----------------------------------------------------------------------
+         2. Toast Notification Utility
+         ---------------------------------------------------------------------- */
+      let toastTimeout = null;
+      function showToast(message) {
+        const toastBanner = document.getElementById('toast-banner');
+        const toastMessage = document.getElementById('toast-message');
+        if (!toastBanner || !toastMessage) return;
+
+        toastMessage.textContent = message;
+        toastBanner.classList.remove('translate-y-24', 'opacity-0');
+        toastBanner.classList.add('translate-y-0', 'opacity-100');
+
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.remove('translate-y-0', 'opacity-100');
+          toastBanner.classList.add('translate-y-24', 'opacity-0');
+        }, 4200);
+      }
+
+      /* ----------------------------------------------------------------------
+         3. Mobile Navigation Drawer Toggle & Accessibility
+         ---------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNavDrawer = document.getElementById('mobile-nav-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+
+      function setMobileMenuState(isOpen) {
+        if (!mobileMenuBtn || !mobileNavDrawer) return;
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          mobileNavDrawer.classList.remove('hidden');
+          menuIconOpen.classList.add('hidden');
+          menuIconClose.classList.remove('hidden');
+        } else {
+          mobileNavDrawer.classList.add('hidden');
+          menuIconOpen.classList.remove('hidden');
+          menuIconClose.classList.add('hidden');
+        }
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const currentlyOpen = mobileMenuBtn.getAttribute('aria-expanded') === 'true';
+          setMobileMenuState(!currentlyOpen);
+        });
+      }
+
+      document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuState(false));
+      });
+
+      /* ----------------------------------------------------------------------
+         4. Project Category Filtering
+         ---------------------------------------------------------------------- */
+      const filterButtons = document.querySelectorAll('.project-filter-btn');
+      const projectCards = document.querySelectorAll('#projects-grid .project-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const selectedFilter = btn.getAttribute('data-filter');
+
+          filterButtons.forEach((button) => {
+            button.classList.remove('active', 'bg-accentPrimary', 'text-bgMain');
+            button.classList.add('bg-bgSurface', 'text-textSecondary');
+            button.setAttribute('aria-pressed', 'false');
+          });
+
+          btn.classList.add('active', 'bg-accentPrimary', 'text-bgMain');
+          btn.classList.remove('bg-bgSurface', 'text-textSecondary');
+          btn.setAttribute('aria-pressed', 'true');
+
+          projectCards.forEach((card) => {
+            const category = card.getAttribute('data-category');
+            if (selectedFilter === 'all' || category === selectedFilter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         5. Project Detail Modal Rendering & Focus Management
+         ---------------------------------------------------------------------- */
+      const projectModal = document.getElementById('project-modal');
+      const modalTitle = document.getElementById('modal-project-title');
+      const modalTech = document.getElementById('modal-project-tech');
+      const modalBody = document.getElementById('modal-project-body');
+      const closeModalBtn = document.getElementById('close-project-modal');
+      let lastFocusedElement = null;
+
+      function renderModalContent(project) {
+        let html = `
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-accentSecondary mb-2">Project Overview</h4>
+            <p class="text-sm sm:text-base text-textSecondary leading-relaxed">${project.overview}</p>
+          </div>
+        `;
+
+        if (project.datasetInfo) {
+          html += `
+            <div class="p-4 rounded-xl bg-[#0B1322] border border-[rgba(98,168,255,0.16)]">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentPrimary mb-1.5">Dataset Information</h4>
+              <p class="text-sm text-textSecondary leading-relaxed">${project.datasetInfo}</p>
+            </div>
+          `;
+        }
+
+        if (project.modeling) {
+          html += `
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentSecondary mb-2">Data Modeling &amp; Relationships</h4>
+              <p class="text-sm text-textSecondary leading-relaxed">${project.modeling}</p>
+            </div>
+          `;
+        }
+
+        if (project.databaseStructure) {
+          html += `
+            <div class="p-4 rounded-xl bg-[#0B1322] border border-[rgba(98,168,255,0.16)]">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentPrimary mb-1.5">Database Structure</h4>
+              <p class="text-sm text-textSecondary leading-relaxed">${project.databaseStructure}</p>
+            </div>
+          `;
+        }
+
+        if (project.sqlConcepts) {
+          html += `
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentSecondary mb-2">SQL Operations &amp; Analytical Techniques</h4>
+              <ul class="space-y-2 text-sm text-textSecondary">
+                ${project.sqlConcepts.map((item) => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-accentPrimary mt-2 shrink-0"></span><span>${item}</span></li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        if (project.workflowSteps) {
+          html += `
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentSecondary mb-2">Data Cleaning, Pandas, NumPy &amp; EDA</h4>
+              <ul class="space-y-2 text-sm text-textSecondary">
+                ${project.workflowSteps.map((step) => `<li class="flex items-start gap-2.5"><span class="w-1.5 h-1.5 rounded-full bg-accentSecondary mt-2 shrink-0"></span><span>${step}</span></li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        if (project.businessKPIs) {
+          html += `
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentSecondary mb-2">Business KPIs Explored</h4>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${project.businessKPIs.map((kpi) => `<div class="px-3.5 py-2.5 rounded-lg bg-[#0B1322] border border-[rgba(98,168,255,0.16)] text-xs sm:text-sm text-textMain">${kpi}</div>`).join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        if (project.businessQuestions) {
+          html += `
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentSecondary mb-2">Key Business Questions</h4>
+              <ul class="space-y-2 text-sm text-textSecondary">
+                ${project.businessQuestions.map((q) => `<li class="flex items-start gap-2.5"><span class="text-accentPrimary font-mono">?</span><span>${q}</span></li>`).join('')}
+              </ul>
+            </div>
+          `;
+        }
+
+        if (project.codeSnippet) {
+          html += `
+            <div>
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentPrimary mb-2">Representative Query / Code Structure</h4>
+              <pre class="p-4 rounded-xl bg-[#070B14] border border-[rgba(98,168,255,0.2)] font-mono text-xs text-textMain overflow-x-auto leading-relaxed"><code>${project.codeSnippet}</code></pre>
+            </div>
+          `;
+        }
+
+        if (project.screenshotLabel) {
+          html += `
+            <div class="rounded-xl border border-dashed border-[rgba(98,168,255,0.35)] bg-[#0B1322] p-6 text-center space-y-2">
+              <div class="w-10 h-10 rounded-lg bg-bgSurface border border-[rgba(98,168,255,0.2)] flex items-center justify-center mx-auto text-accentPrimary">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+              </div>
+              <p class="text-sm font-medium text-textMain">${project.screenshotLabel}</p>
+              <p class="text-xs text-textSecondary">Visual dashboard captures will be added here once uploaded to <code class="font-mono text-accentSecondary">assets/projects/</code>.</p>
+            </div>
+          `;
+        }
+
+        if (project.findingsPlaceholder) {
+          html += `
+            <div class="p-4 rounded-xl bg-accentSecondary/8 border border-accentSecondary/25">
+              <h4 class="text-xs font-mono uppercase tracking-wider text-accentSecondary mb-1">Findings Placeholder</h4>
+              <p class="text-sm text-textSecondary">${project.findingsPlaceholder}</p>
+            </div>
+          `;
+        }
+
+        if (project.actionLabel) {
+          html += `
+            <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-t border-[rgba(98,168,255,0.14)]">
+              <span class="text-xs text-textSecondary">${project.actionNote}</span>
+              <button
+                type="button"
+                id="modal-dashboard-placeholder-btn"
+                class="btn-secondary px-5 py-2.5 text-sm inline-flex items-center justify-center gap-2 shrink-0"
+              >
+                <span>${project.actionLabel}</span>
+                <svg class="w-4 h-4 text-accentSecondary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  <polyline points="15 3 21 3 21 9"></polyline>
+                  <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+              </button>
+            </div>
+          `;
+        }
+
+        if (project.repoPlaceholder) {
+          html += `
+            <div class="p-4 rounded-xl bg-[#0B1322] border border-dashed border-[rgba(98,224,208,0.35)] flex items-start gap-3">
+              <svg class="w-5 h-5 text-accentSecondary shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <p class="text-xs sm:text-sm text-textSecondary">${project.repoPlaceholder}</p>
+            </div>
+          `;
+        }
+
+        return html;
+      }
+
+      function openProjectModal(projectId) {
+        const project = PROJECTS_DATA[projectId];
+        if (!project || !projectModal) return;
+
+        lastFocusedElement = document.activeElement;
+        modalTitle.textContent = project.title;
+        modalTech.textContent = project.technology;
+        modalBody.innerHTML = renderModalContent(project);
+
+        const placeholderDashBtn = document.getElementById('modal-dashboard-placeholder-btn');
+        if (placeholderDashBtn) {
+          placeholderDashBtn.addEventListener('click', () => {
+            showToast('Dashboard URL placeholder: Connect your published Power BI Service link when ready.');
+          });
+        }
+
+        projectModal.hidden = false;
+        document.body.style.overflow = 'hidden';
+        requestAnimationFrame(() => {
+          projectModal.classList.add('open');
+          closeModalBtn.focus();
+        });
+      }
+
+      function closeProjectModal() {
+        if (!projectModal || projectModal.hidden) return;
+        projectModal.classList.remove('open');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          projectModal.hidden = true;
+          if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+            lastFocusedElement.focus();
+          }
+        }, 200);
+      }
+
+      document.querySelectorAll('.open-project-modal').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-project-id');
+          openProjectModal(id);
+        });
+      });
+
+      if (closeModalBtn) {
+        closeModalBtn.addEventListener('click', closeProjectModal);
+      }
+
+      if (projectModal) {
+        projectModal.addEventListener('click', (event) => {
+          if (event.target === projectModal) {
+            closeProjectModal();
+          }
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         6. Global Keyboard Navigation (Escape to close Modal / Mobile Drawer)
+         ---------------------------------------------------------------------- */
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          if (projectModal && !projectModal.hidden) {
+            closeProjectModal();
+          }
+          if (mobileMenuBtn && mobileMenuBtn.getAttribute('aria-expanded') === 'true') {
+            setMobileMenuState(false);
+            mobileMenuBtn.focus();
+          }
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         7. Copy Email Utility (Iframe-safe fallback included)
+         ---------------------------------------------------------------------- */
+      const copyEmailBtn = document.getElementById('copy-email-btn');
+      if (copyEmailBtn) {
+        copyEmailBtn.addEventListener('click', () => {
+          const email = 'chandanchandu8916@gmail.com';
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast('Copied chandanchandu8916@gmail.com to clipboard.');
+          } catch (err) {
+            showToast('Email: chandanchandu8916@gmail.com');
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         8. Resume Download Placeholder Check
+         ---------------------------------------------------------------------- */
+      document.querySelectorAll('[data-resume-trigger]').forEach((link) => {
+        link.addEventListener('click', (event) => {
+          // If running inside an isolated preview without local resume/resume.pdf,
+          // prevent a dead 404 navigation and inform the user clearly.
+          if (window.location.protocol === 'about:' || window.location.protocol === 'blob:') {
+            event.preventDefault();
+            showToast('Resume placeholder: Place your PDF at resume/resume.pdf to enable direct download.');
+          } else {
+            showToast('Downloading resume (resume/resume.pdf)...');
+          }
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         9. Active Section Scroll-Spy & Subtle Reveal Observer
+         ---------------------------------------------------------------------- */
+      const navLinks = document.querySelectorAll('.nav-link');
+      const sections = ['about', 'skills', 'projects', 'education', 'contact']
+        .map((id) => document.getElementById(id))
+        .filter(Boolean);
+
+      function updateActiveNav() {
+        const scrollPosition = window.scrollY + 140;
+        let currentSectionId = '';
+
+        sections.forEach((section) => {
+          if (scrollPosition >= section.offsetTop) {
+            currentSectionId = section.id;
+          }
+        });
+
+        navLinks.forEach((link) => {
+          if (link.getAttribute('data-nav') === currentSectionId) {
+            link.classList.add('active');
+          } else {
+            link.classList.remove('active');
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+      updateActiveNav();
+
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+
+        document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
+      }
+
+      /* ----------------------------------------------------------------------
+         10. Dynamic Footer Copyright Year
+         ---------------------------------------------------------------------- */
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
